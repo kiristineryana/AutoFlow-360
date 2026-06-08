@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_af_service_order" model="ir.actions.report">
+        <field name="name">Service Order Report</field>
+        <field name="model">af.service.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoflow_360.report_service_order</field>
+        <field name="report_file">autoflow_360.report_service_order</field>
+        <field name="binding_model_id" ref="model_af_service_order"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

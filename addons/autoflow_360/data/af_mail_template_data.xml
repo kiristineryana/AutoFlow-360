@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1. Booking Confirmation -->
+    <record id="mail_template_booking_confirm" model="mail.template">
+        <field name="name">AutoFlow Booking Confirmation</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="subject">Booking Confirmed - {{ object.name }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif; max-width:600px; margin:0 auto;">
+  <div style="background:#0D3B6E; padding:24px; text-align:center;">
+    <h1 style="color:white; margin:0;">AutoFlow 360</h1>
+    <p style="color:#E8A020; margin:4px 0;">Your Booking is Confirmed</p>
+  </div>
+  <div style="padding:24px; background:#f8f9fa;">
+    <p>Dear <strong>{{ object.partner_id.name }}</strong>,</p>
+    <p>Your service booking has been received.</p>
+    <table style="width:100%; border-collapse:collapse; margin:16px 0;">
+      <tr style="background:#0D3B6E; color:white;"><td colspan="2" style="padding:8px 12px; font-weight:bold;">Service Order Details</td></tr>
+      <tr><td style="padding:8px 12px; border:1px solid #dee2e6; font-weight:bold;">Reference</td><td style="padding:8px 12px; border:1px solid #dee2e6;">{{ object.name }}</td></tr>
+      <tr><td style="padding:8px 12px; border:1px solid #dee2e6; font-weight:bold;">Vehicle</td><td style="padding:8px 12px; border:1px solid #dee2e6;">{{ object.vehicle_id.name }}</td></tr>
+      <tr><td style="padding:8px 12px; border:1px solid #dee2e6; font-weight:bold;">Stage</td><td style="padding:8px 12px; border:1px solid #dee2e6;">{{ object.stage_id.name }}</td></tr>
+    </table>
+    <p>You can track your vehicle status at: <a href="/my/service-orders">My Service Orders</a></p>
+  </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <!-- 2. Approval Request -->
+    <record id="mail_template_approval_request" model="mail.template">
+        <field name="name">AutoFlow Customer Approval Request</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="subject">Action Required: Approve Your Service Estimate - {{ object.name }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif; max-width:600px; margin:0 auto;">
+  <div style="background:#0D3B6E; padding:24px; text-align:center;">
+    <h1 style="color:white; margin:0;">AutoFlow 360</h1>
+    <p style="color:#E8A020;">Service Estimate Ready for Approval</p>
+  </div>
+  <div style="padding:24px;">
+    <p>Dear <strong>{{ object.partner_id.name }}</strong>,</p>
+    <p>Our team has completed the inspection of your vehicle <strong>{{ object.vehicle_id.name }}</strong> and has prepared a service estimate for your approval.</p>
+    <p><strong>Estimated Cost: {{ object.estimated_cost }}</strong></p>
+    <p>Please click below to review and approve or reject the recommended jobs:</p>
+    <a href="/my/service-orders/{{ object.id }}" style="background:#E8A020; color:white; padding:14px 28px; border-radius:6px; text-decoration:none; display:inline-block; font-weight:bold;">Review &amp; Approve</a>
+  </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <!-- 3. Delay Alert -->
+    <record id="mail_template_delay_alert" model="mail.template">
+        <field name="name">AutoFlow Delay Alert to Customer</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="subject">Service Update: {{ object.name }} - Slight Delay</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif; max-width:600px; margin:0 auto;">
+  <div style="background:#C0392B; padding:24px; text-align:center;">
+    <h1 style="color:white; margin:0;">Service Update</h1>
+  </div>
+  <div style="padding:24px;">
+    <p>Dear <strong>{{ object.partner_id.name }}</strong>,</p>
+    <p>We want to keep you informed. Your vehicle <strong>{{ object.vehicle_id.name }}</strong> ({{ object.name }}) may experience a slight delay.</p>
+    <p>Our team is working to resolve this as quickly as possible. We will update you shortly.</p>
+    <a href="/my/service-orders/{{ object.id }}" style="background:#0D3B6E; color:white; padding:12px 24px; border-radius:6px; text-decoration:none; display:inline-block;">Check Status</a>
+  </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <!-- 4. Vehicle Ready -->
+    <record id="mail_template_vehicle_ready" model="mail.template">
+        <field name="name">AutoFlow Vehicle Ready for Collection</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="subject">Your Vehicle is Ready! - {{ object.name }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif; max-width:600px; margin:0 auto;">
+  <div style="background:#1A8C5B; padding:24px; text-align:center;">
+    <h1 style="color:white; margin:0;">Vehicle Ready!</h1>
+  </div>
+  <div style="padding:24px;">
+    <p>Dear <strong>{{ object.partner_id.name }}</strong>,</p>
+    <p>Great news! Your vehicle <strong>{{ object.vehicle_id.name }}</strong> has been serviced and is ready for collection.</p>
+    <p><strong>Service Order:</strong> {{ object.name }}<br/>
+       <strong>Completed:</strong> {{ object.date_completed }}</p>
+    <p>Please collect your vehicle at your earliest convenience.</p>
+  </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

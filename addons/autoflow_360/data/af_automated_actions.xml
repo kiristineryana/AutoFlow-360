@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action 1: Delay Risk → send delay alert email -->
+    <record id="action_delay_risk_alert" model="base.automation">
+        <field name="name">AutoFlow - Send Delay Alert Email</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[('delay_risk','=',False)]</field>
+        <field name="filter_domain">[('delay_risk','=',True)]</field>
+        <field name="action_server_ids" eval="[(0,0,{
+            'name': 'Send Delay Alert',
+            'model_id': ref('model_af_service_order'),
+            'state': 'email',
+            'template_id': ref('mail_template_delay_alert'),
+        })]"/>
+    </record>
+
+    <!-- Action 2: Stage = Ready for Delivery → send vehicle ready email -->
+    <record id="action_vehicle_ready_email" model="base.automation">
+        <field name="name">AutoFlow - Vehicle Ready Notification</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="trigger">on_write</field>
+        <field name="filter_domain">[('stage_id.name','=','Ready for Delivery')]</field>
+        <field name="action_server_ids" eval="[(0,0,{
+            'name': 'Send Vehicle Ready Email',
+            'model_id': ref('model_af_service_order'),
+            'state': 'email',
+            'template_id': ref('mail_template_vehicle_ready'),
+        })]"/>
+    </record>
+
+    <!-- Action 3: approval_state = sent → send approval request email -->
+    <record id="action_approval_request_email" model="base.automation">
+        <field name="name">AutoFlow - Send Approval Request</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[('approval_state','!=','sent')]</field>
+        <field name="filter_domain">[('approval_state','=','sent')]</field>
+        <field name="action_server_ids" eval="[(0,0,{
+            'name': 'Send Approval Email',
+            'model_id': ref('model_af_service_order'),
+            'state': 'email',
+            'template_id': ref('mail_template_approval_request'),
+        })]"/>
+    </record>
+
+    <!-- Action 4: parts_state = shortage → chatter alert + activity -->
+    <record id="action_parts_shortage_alert" model="base.automation">
+        <field name="name">AutoFlow - Parts Shortage Alert</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="trigger">on_write</field>
+        <field name="filter_pre_domain">[('parts_state','!=','shortage')]</field>
+        <field name="filter_domain">[('parts_state','=','shortage')]</field>
+        <field name="action_server_ids" eval="[(0,0,{
+            'name': 'Post Shortage Alert',
+            'model_id': ref('model_af_service_order'),
+            'state': 'code',
+            'code': &quot;for record in records:\n    record.message_post(body='&lt;b&gt;Parts Shortage Alert&lt;/b&gt;: One or more parts are not available in stock. Please review the Parts tab.',message_type='notification',subtype_xmlid='mail.mt_note')\n    record.activity_schedule('mail.mail_activity_data_todo',summary='Parts Shortage - Action Required',note='Check parts availability and order or find alternatives.')&quot;,
+        })]"/>
+    </record>
+
+    <!-- Action 5: on_create → send booking confirmation email -->
+    <record id="action_booking_confirm_email" model="base.automation">
+        <field name="name">AutoFlow - Booking Confirmation Email</field>
+        <field name="model_id" ref="model_af_service_order"/>
+        <field name="trigger">on_create</field>
+        <field name="action_server_ids" eval="[(0,0,{
+            'name': 'Send Booking Confirm',
+            'model_id': ref('model_af_service_order'),
+            'state': 'email',
+            'template_id': ref('mail_template_booking_confirm'),
+        })]"/>
+    </record>
+
+</odoo>

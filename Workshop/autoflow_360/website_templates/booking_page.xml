@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="booking_page" name="AutoFlow 360 - Book a Service">
+    <t t-call="website.layout">
+        <t t-set="pageName" t-value="'Book a Service'"/>
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5">
+                        <h1 class="display-5 fw-bold" style="color:#0D3B6E;">Book Your Service</h1>
+                        <p class="lead text-muted">Fill in your details and we'll confirm your booking right away.</p>
+                    </div>
+                    <form action="/autoflow/book/submit" method="post" class="af-booking-form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <!-- Customer Info -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header" style="background:#0D3B6E; color:white;">
+                                <h5 class="mb-0">Your Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Full Name *</label>
+                                        <input type="text" name="name" class="form-control"
+                                               placeholder="John Smith" required="required"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Email *</label>
+                                        <input type="email" name="email" class="form-control"
+                                               placeholder="john@example.com" required="required"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Phone</label>
+                                        <input type="tel" name="phone" class="form-control"
+                                               placeholder="+971 50 123 4567"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Drop-off Type</label>
+                                        <select name="drop_type" class="form-select">
+                                            <option value="dropoff">Drop-off</option>
+                                            <option value="waiting">Waiting</option>
+                                            <option value="fleet">Fleet Vehicle</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle Info -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header" style="background:#0E7C86; color:white;">
+                                <h5 class="mb-0">Vehicle Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">License Plate *</label>
+                                        <input type="text" name="license_plate" class="form-control"
+                                               placeholder="A 12345" required="required"/>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Make</label>
+                                        <input type="text" name="make" class="form-control" placeholder="Toyota"/>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Model</label>
+                                        <input type="text" name="model" class="form-control" placeholder="Camry"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Complaint -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header" style="background:#E8A020; color:white;">
+                                <h5 class="mb-0">What needs attention?</h5>
+                            </div>
+                            <div class="card-body">
+                                <textarea name="complaint" class="form-control" rows="4"
+                                          placeholder="Describe the issue or service required..."
+                                          required="required"/>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-lg px-5 py-3"
+                                    style="background:#0D3B6E; color:white; border-radius:8px;">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+</odoo>

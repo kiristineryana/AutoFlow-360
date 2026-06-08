@@ -1,0 +1,30 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_af_vehicle_user,af.vehicle user,model_af_vehicle,autoflow_360.group_af_user,1,0,0,0
+access_af_vehicle_advisor,af.vehicle advisor,model_af_vehicle,autoflow_360.group_af_advisor,1,1,1,0
+access_af_vehicle_manager,af.vehicle manager,model_af_vehicle,autoflow_360.group_af_manager,1,1,1,1
+access_af_service_order_user,af.service.order user,model_af_service_order,autoflow_360.group_af_user,1,0,0,0
+access_af_service_order_advisor,af.service.order advisor,model_af_service_order,autoflow_360.group_af_advisor,1,1,1,0
+access_af_service_order_manager,af.service.order manager,model_af_service_order,autoflow_360.group_af_manager,1,1,1,1
+access_af_service_stage_user,af.service.stage user,model_af_service_stage,autoflow_360.group_af_user,1,0,0,0
+access_af_service_stage_manager,af.service.stage manager,model_af_service_stage,autoflow_360.group_af_manager,1,1,1,1
+access_af_job_line_user,af.job.line user,model_af_job_line,autoflow_360.group_af_user,1,0,0,0
+access_af_job_line_advisor,af.job.line advisor,model_af_job_line,autoflow_360.group_af_advisor,1,1,1,1
+access_af_inspection_user,af.inspection user,model_af_inspection,autoflow_360.group_af_user,1,0,0,0
+access_af_inspection_advisor,af.inspection advisor,model_af_inspection,autoflow_360.group_af_advisor,1,1,1,1
+access_af_technician_user,af.technician user,model_af_technician,autoflow_360.group_af_user,1,0,0,0
+access_af_technician_advisor,af.technician advisor,model_af_technician,autoflow_360.group_af_advisor,1,1,1,0
+access_af_technician_manager,af.technician manager,model_af_technician,autoflow_360.group_af_manager,1,1,1,1
+access_af_technician_skill_user,af.technician.skill user,model_af_technician_skill,autoflow_360.group_af_user,1,0,0,0
+access_af_technician_skill_manager,af.technician.skill manager,model_af_technician_skill,autoflow_360.group_af_manager,1,1,1,1
+access_af_parts_request_user,af.parts.request user,model_af_parts_request,autoflow_360.group_af_user,1,0,0,0
+access_af_parts_request_advisor,af.parts.request advisor,model_af_parts_request,autoflow_360.group_af_advisor,1,1,1,1
+access_af_feedback_user,af.feedback user,model_af_feedback,autoflow_360.group_af_user,1,0,0,0
+access_af_feedback_advisor,af.feedback advisor,model_af_feedback,autoflow_360.group_af_advisor,1,1,1,0
+access_af_approval_wizard,af.approval wizard,model_af_customer_approval_wizard,autoflow_360.group_af_advisor,1,1,1,1
+access_af_create_service_crm,af.create.service.from.crm,model_af_create_service_from_crm,autoflow_360.group_af_advisor,1,1,1,1
+access_af_send_approval_wizard,af.send.approval.wizard,model_af_send_approval_wizard,autoflow_360.group_af_advisor,1,1,1,1
+access_af_parts_shortage_wizard,af.parts.shortage.wizard,model_af_parts_shortage_wizard,autoflow_360.group_af_advisor,1,1,1,1
+access_af_service_order_portal,af.service.order portal,model_af_service_order,base.group_portal,1,0,0,0
+access_af_vehicle_portal,af.vehicle portal,model_af_vehicle,base.group_portal,1,0,0,0
+access_af_job_line_portal,af.job.line portal,model_af_job_line,base.group_portal,1,0,0,0
+access_af_service_stage_portal,af.service.stage portal,model_af_service_stage,base.group_portal,1,0,0,0

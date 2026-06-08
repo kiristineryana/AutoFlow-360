@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>AutoFlow 360</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
+        h1 { color: #0D3B6E; }
+        h2 { color: #1A8C5B; border-bottom: 2px solid #1A8C5B; padding-bottom: 6px; }
+        .feature { display: flex; gap: 12px; margin: 10px 0; align-items: flex-start; }
+        .feature-icon { font-size: 24px; min-width: 32px; }
+        ul { padding-left: 20px; }
+        li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <h1>AutoFlow 360 — Smart Automotive Workshop Management</h1>
+    <p><strong>Version 17.0.1.0.0</strong> — Complete workshop lifecycle management for modern service centers.</p>
+
+    <h2>Key Features</h2>
+    <div class="feature">
+        <span class="feature-icon">🚗</span>
+        <div>
+            <strong>Vehicle Health Cards</strong><br/>
+            Digital vehicle profiles with full service history, warranty tracking, and mileage records.
+        </div>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">🔍</span>
+        <div>
+            <strong>Digital Inspection Checklists</strong><br/>
+            Category-based inspection with photo capture, result tracking, and repair recommendations.
+        </div>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">✅</span>
+        <div>
+            <strong>Customer Approval Portal</strong><br/>
+            Send service estimates to customers, get digital approval before work begins.
+        </div>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">🔧</span>
+        <div>
+            <strong>Parts Readiness Engine</strong><br/>
+            Real-time stock checks, shortage alerts, and supplier order tracking.
+        </div>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">👷</span>
+        <div>
+            <strong>Technician Management</strong><br/>
+            Technician profiles with specialization, live job assignment, and performance KPIs.
+        </div>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">🧠</span>
+        <div>
+            <strong>Service Intelligence Score</strong><br/>
+            Composite score (0–100) that predicts delay risk based on approval, parts, technician, and time factors.
+        </div>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">⚠️</span>
+        <div>
+            <strong>Delay Prediction Alerts</strong><br/>
+            Automatic visual alerts for orders at risk of missing promised delivery.
+        </div>
+    </div>
+    <div class="feature">
+        <span class="feature-icon">📄</span>
+        <div>
+            <strong>Invoicing &amp; Feedback</strong><br/>
+            Generate invoices from approved job lines and collect structured customer feedback.
+        </div>
+    </div>
+
+    <h2>Module Structure</h2>
+    <ul>
+        <li><strong>Models:</strong> Vehicle, Service Order, Inspection, Technician, Parts Request, Feedback</li>
+        <li><strong>Security:</strong> Workshop User / Service Advisor / Workshop Manager roles</li>
+        <li><strong>Views:</strong> Kanban, List, Form, Dashboard for all models</li>
+        <li><strong>Reports:</strong> PDF Service Order report with signature lines</li>
+        <li><strong>Sequences:</strong> Auto-numbering AF/YYYY/NNNNN</li>
+    </ul>
+
+    <h2>Installation</h2>
+    <ol>
+        <li>Place the <code>autoflow_360</code> folder in your Odoo addons directory.</li>
+        <li>Restart Odoo with <code>-u autoflow_360</code> flag.</li>
+        <li>Go to Settings → Apps → Search "AutoFlow 360" → Install.</li>
+    </ol>
+</body>
+</html>

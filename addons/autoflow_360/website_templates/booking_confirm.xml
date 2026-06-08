@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="booking_confirm" name="AutoFlow 360 - Booking Confirmed">
+    <t t-call="website.layout">
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 text-center">
+                    <div class="mb-4" style="font-size:80px; color:#1A8C5B;">
+                        <i class="fa fa-check-circle"/>
+                    </div>
+                    <h2 class="fw-bold" style="color:#0D3B6E;">Booking Confirmed!</h2>
+                    <p class="lead text-muted">
+                        Your service order <strong t-esc="service_order.name"/>
+                        has been created successfully.
+                    </p>
+                    <div class="card shadow-sm p-4 mb-4 text-start">
+                        <table class="table table-borderless mb-0">
+                            <tr>
+                                <td class="fw-semibold text-muted">Reference</td>
+                                <td><strong t-esc="service_order.name"/></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold text-muted">Vehicle</td>
+                                <td t-esc="service_order.vehicle_id.name"/>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold text-muted">Status</td>
+                                <td>
+                                    <span class="badge" style="background:#0D3B6E;">
+                                        <t t-esc="service_order.stage_id.name"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <a href="/my/service-orders" class="btn btn-primary me-2">Track My Service</a>
+                    <a href="/autoflow/book" class="btn btn-outline-secondary">Book Another</a>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+</odoo>

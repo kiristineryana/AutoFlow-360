@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_service_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <!-- Header -->
+                        <div style="text-align:center; margin-bottom:20px; border-bottom:3px solid #0D3B6E; padding-bottom:12px;">
+                            <h1 style="color:#0D3B6E; margin:0; font-size:24px;">AutoFlow 360</h1>
+                            <p style="color:#666; margin:4px 0;">Smart Automotive Workshop Management</p>
+                            <h2 style="color:#333; margin:8px 0;">SERVICE ORDER</h2>
+                        </div>
+
+                        <!-- Order Info & Vehicle Details -->
+                        <div style="display:flex; gap:20px; margin-bottom:16px;">
+                            <div style="flex:1; background:#f8f9fa; padding:12px; border-radius:6px;">
+                                <h4 style="margin:0 0 8px 0; color:#0D3B6E;">Order Reference</h4>
+                                <p style="margin:2px 0;"><strong>Reference:</strong> <span t-field="doc.name"/></p>
+                                <p style="margin:2px 0;"><strong>Date Received:</strong>
+                                    <span t-field="doc.date_received" t-options='{"widget": "datetime"}'/>
+                                </p>
+                                <p style="margin:2px 0;"><strong>Promised Delivery:</strong>
+                                    <span t-field="doc.promised_delivery" t-options='{"widget": "datetime"}'/>
+                                </p>
+                                <p style="margin:2px 0;"><strong>Priority:</strong>
+                                    <span t-field="doc.priority"/>
+                                </p>
+                            </div>
+                            <div style="flex:1; background:#f8f9fa; padding:12px; border-radius:6px;">
+                                <h4 style="margin:0 0 8px 0; color:#0D3B6E;">Customer</h4>
+                                <p style="margin:2px 0;"><strong><span t-field="doc.partner_id.name"/></strong></p>
+                                <p style="margin:2px 0;" t-if="doc.partner_id.phone">
+                                    Phone: <span t-field="doc.partner_id.phone"/>
+                                </p>
+                                <p style="margin:2px 0;" t-if="doc.partner_id.email">
+                                    Email: <span t-field="doc.partner_id.email"/>
+                                </p>
+                            </div>
+                            <div style="flex:1; background:#f8f9fa; padding:12px; border-radius:6px;">
+                                <h4 style="margin:0 0 8px 0; color:#0D3B6E;">Vehicle</h4>
+                                <p style="margin:2px 0;"><strong>Plate:</strong> <span t-field="doc.vehicle_plate"/></p>
+                                <p style="margin:2px 0;"><strong>Make/Model:</strong>
+                                    <span t-field="doc.vehicle_make"/> <span t-field="doc.vehicle_model"/>
+                                </p>
+                                <p style="margin:2px 0;" t-if="doc.vehicle_id.year">
+                                    <strong>Year:</strong> <span t-field="doc.vehicle_id.year"/>
+                                </p>
+                                <p style="margin:2px 0;" t-if="doc.mileage_in">
+                                    <strong>Mileage In:</strong> <span t-field="doc.mileage_in"/> km
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Complaint & Advisor Notes -->
+                        <div style="margin-bottom:16px; padding:12px; border:1px solid #dee2e6; border-radius:6px;">
+                            <h4 style="margin:0 0 6px 0; color:#0D3B6E;">Customer Complaint</h4>
+                            <p style="margin:0;"><span t-field="doc.complaint"/></p>
+                        </div>
+
+                        <!-- Job Lines -->
+                        <div style="margin-bottom:16px;">
+                            <h4 style="color:#0D3B6E; border-bottom:1px solid #dee2e6; padding-bottom:4px;">Job Lines</h4>
+                            <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                                <thead>
+                                    <tr style="background:#0D3B6E; color:white;">
+                                        <th style="padding:8px; text-align:left;">Description</th>
+                                        <th style="padding:8px; text-align:center;">Type</th>
+                                        <th style="padding:8px; text-align:center;">Qty</th>
+                                        <th style="padding:8px; text-align:right;">Unit Price</th>
+                                        <th style="padding:8px; text-align:right;">Subtotal</th>
+                                        <th style="padding:8px; text-align:center;">Approved</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.job_line_ids" t-as="line">
+                                        <tr t-attf-style="background: #{line_index % 2 == 0 and '#f8f9fa' or 'white'};">
+                                            <td style="padding:6px 8px;"><span t-field="line.name"/></td>
+                                            <td style="padding:6px 8px; text-align:center;"><span t-field="line.job_type"/></td>
+                                            <td style="padding:6px 8px; text-align:center;"><span t-field="line.quantity"/></td>
+                                            <td style="padding:6px 8px; text-align:right;"><span t-field="line.price_unit"/></td>
+                                            <td style="padding:6px 8px; text-align:right;"><span t-field="line.price_subtotal"/></td>
+                                            <td style="padding:6px 8px; text-align:center;">
+                                                <t t-if="line.approved">✓</t>
+                                                <t t-else="">✗</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background:#0D3B6E; color:white; font-weight:bold;">
+                                        <td colspan="4" style="padding:8px; text-align:right;">Total Estimated Cost:</td>
+                                        <td style="padding:8px; text-align:right;">
+                                            <span t-field="doc.estimated_cost" t-options='{"widget": "monetary"}'/>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- Inspection Summary -->
+                        <div t-if="doc.inspection_ids" style="margin-bottom:16px;">
+                            <h4 style="color:#0D3B6E; border-bottom:1px solid #dee2e6; padding-bottom:4px;">Inspection Summary</h4>
+                            <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                                <thead>
+                                    <tr style="background:#0D3B6E; color:white;">
+                                        <th style="padding:8px; text-align:left;">Category</th>
+                                        <th style="padding:8px; text-align:left;">Inspection Point</th>
+                                        <th style="padding:8px; text-align:center;">Result</th>
+                                        <th style="padding:8px; text-align:center;">Repair Needed</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.inspection_ids" t-as="item">
+                                        <tr t-attf-style="background: #{item_index % 2 == 0 and '#f8f9fa' or 'white'};">
+                                            <td style="padding:6px 8px;"><span t-field="item.category"/></td>
+                                            <td style="padding:6px 8px;"><span t-field="item.name"/></td>
+                                            <td style="padding:6px 8px; text-align:center;">
+                                                <span t-field="item.result"/>
+                                            </td>
+                                            <td style="padding:6px 8px; text-align:center;">
+                                                <t t-if="item.recommend_repair">Yes</t>
+                                                <t t-else="">—</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Parts List -->
+                        <div t-if="doc.parts_request_ids" style="margin-bottom:16px;">
+                            <h4 style="color:#0D3B6E; border-bottom:1px solid #dee2e6; padding-bottom:4px;">Parts / Materials</h4>
+                            <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                                <thead>
+                                    <tr style="background:#0D3B6E; color:white;">
+                                        <th style="padding:8px; text-align:left;">Part</th>
+                                        <th style="padding:8px; text-align:left;">Part Number</th>
+                                        <th style="padding:8px; text-align:center;">Qty Req.</th>
+                                        <th style="padding:8px; text-align:center;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.parts_request_ids" t-as="part">
+                                        <tr t-attf-style="background: #{part_index % 2 == 0 and '#f8f9fa' or 'white'};">
+                                            <td style="padding:6px 8px;"><span t-field="part.product_id"/></td>
+                                            <td style="padding:6px 8px;"><span t-field="part.part_number"/></td>
+                                            <td style="padding:6px 8px; text-align:center;"><span t-field="part.quantity_requested"/></td>
+                                            <td style="padding:6px 8px; text-align:center;"><span t-field="part.state"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Approval Status -->
+                        <div style="margin-bottom:16px; padding:12px; border:1px solid #dee2e6; border-radius:6px;">
+                            <h4 style="margin:0 0 6px 0; color:#0D3B6E;">Approval Status</h4>
+                            <p style="margin:2px 0;">
+                                <strong>Status:</strong> <span t-field="doc.approval_state"/>
+                            </p>
+                            <p style="margin:2px 0;" t-if="doc.approval_date">
+                                <strong>Approved On:</strong>
+                                <span t-field="doc.approval_date" t-options='{"widget": "datetime"}'/>
+                            </p>
+                            <p style="margin:2px 0;" t-if="doc.approval_notes">
+                                <strong>Notes:</strong> <span t-field="doc.approval_notes"/>
+                            </p>
+                        </div>
+
+                        <!-- Technician & Assignment -->
+                        <div style="margin-bottom:16px; padding:12px; background:#f8f9fa; border-radius:6px;">
+                            <h4 style="margin:0 0 6px 0; color:#0D3B6E;">Assignment</h4>
+                            <p style="margin:2px 0;">
+                                <strong>Assigned Technician:</strong>
+                                <span t-if="doc.technician_id" t-field="doc.technician_id"/>
+                                <span t-else="">Not Assigned</span>
+                            </p>
+                            <p style="margin:2px 0;">
+                                <strong>Intelligence Score:</strong> <span t-field="doc.intelligence_score"/>%
+                                (<span t-field="doc.score_label"/>)
+                            </p>
+                        </div>
+
+                        <!-- Signature Lines -->
+                        <div style="display:flex; gap:40px; margin-top:40px; padding-top:20px; border-top:1px solid #dee2e6;">
+                            <div style="flex:1; text-align:center;">
+                                <div style="border-top:1px solid #333; padding-top:8px; margin-top:60px;">
+                                    Technician Signature
+                                </div>
+                                <div style="color:#666; font-size:11px; margin-top:4px;">
+                                    <span t-if="doc.technician_id" t-field="doc.technician_id"/>
+                                </div>
+                            </div>
+                            <div style="flex:1; text-align:center;">
+                                <div style="border-top:1px solid #333; padding-top:8px; margin-top:60px;">
+                                    Customer Signature
+                                </div>
+                                <div style="color:#666; font-size:11px; margin-top:4px;">
+                                    <span t-field="doc.partner_id.name"/>
+                                </div>
+                            </div>
+                            <div style="flex:1; text-align:center;">
+                                <div style="border-top:1px solid #333; padding-top:8px; margin-top:60px;">
+                                    Date
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

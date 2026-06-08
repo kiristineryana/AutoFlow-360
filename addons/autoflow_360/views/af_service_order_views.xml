@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Form View ── -->
+    <record id="view_af_service_order_form" model="ir.ui.view">
+        <field name="name">af.service.order.form</field>
+        <field name="model">af.service.order</field>
+        <field name="arch" type="xml">
+            <form string="Service Order">
+                <header>
+                    <button name="action_start_inspection" type="object"
+                            string="Start Inspection"
+                            invisible="inspection_done == True"
+                            class="btn-secondary"/>
+                    <button name="action_complete_inspection" type="object"
+                            string="Complete Inspection"
+                            invisible="inspection_done == True"
+                            class="btn-secondary"/>
+                    <button name="action_send_for_approval" type="object"
+                            string="Send for Approval"
+                            invisible="approval_state != 'pending'"
+                            class="btn-warning"/>
+                    <button name="action_approve" type="object"
+                            string="Approve"
+                            invisible="approval_state != 'sent'"
+                            class="btn-success"/>
+                    <button name="action_reject" type="object"
+                            string="Reject"
+                            invisible="approval_state != 'sent'"
+                            class="btn-danger"/>
+                    <button name="action_mark_done" type="object"
+                            string="Mark as Done"
+                            class="btn-success"/>
+                    <button name="action_create_invoice" type="object"
+                            string="Create Invoice"
+                            invisible="not stage_id.is_done"
+                            class="btn-primary"/>
+                    <button name="action_request_feedback" type="object"
+                            string="Request Feedback"
+                            class="btn-secondary"/>
+                    <field name="stage_id" widget="statusbar"
+                           statusbar_visible="stage_id"
+                           options="{'clickable': '1'}"/>
+                </header>
+
+                <sheet>
+                    <!-- Smart buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="action_view_score_details" type="object"
+                                class="oe_stat_button" icon="fa-tachometer">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="intelligence_score"/>%
+                                </span>
+                                <span class="o_stat_text">
+                                    <field name="score_label"/>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Delay Risk Banner -->
+                    <div class="alert alert-danger af_delay_banner" role="alert"
+                         invisible="delay_risk == False">
+                        <i class="fa fa-exclamation-triangle"/>
+                        Delay Risk Detected — This job is at risk of missing its promised delivery time.
+                    </div>
+
+                    <!-- Status bar row -->
+                    <div class="row mb-2" style="background:#f8f9fa; border-radius:6px; padding:10px 16px; margin:0 0 12px 0;">
+                        <div class="col-auto">
+                            <span class="fw-bold">Approval: </span>
+                            <field name="approval_state" widget="badge"
+                                   decoration-success="approval_state == 'approved'"
+                                   decoration-warning="approval_state == 'sent' or approval_state == 'partial'"
+                                   decoration-danger="approval_state == 'rejected'"
+                                   decoration-info="approval_state == 'pending'"/>
+                        </div>
+                        <div class="col-auto">
+                            <span class="fw-bold">Parts: </span>
+                            <field name="parts_state" widget="badge"
+                                   decoration-success="parts_state == 'ready'"
+                                   decoration-warning="parts_state == 'partial' or parts_state == 'requested'"
+                                   decoration-danger="parts_state == 'shortage'"
+                                   decoration-info="parts_state == 'not_requested'"/>
+                        </div>
+                        <div class="col-auto">
+                            <span class="fw-bold">Status: </span>
+                            <field name="kanban_state" widget="state_selection"/>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- LEFT COLUMN -->
+                        <div class="col-7">
+                            <group string="Order Info">
+                                <field name="name" readonly="1"/>
+                                <field name="partner_id"/>
+                                <field name="vehicle_id"/>
+                                <field name="vehicle_plate" readonly="1"/>
+                                <field name="vehicle_make" readonly="1"/>
+                                <field name="vehicle_model" readonly="1"/>
+                                <field name="mileage_in"/>
+                                <field name="complaint" widget="text" placeholder="Describe the customer's complaint..."/>
+                            </group>
+                            <group string="Assignment &amp; Schedule">
+                                <field name="technician_id"/>
+                                <field name="drop_type"/>
+                                <field name="priority" widget="priority"/>
+                                <field name="date_received"/>
+                                <field name="promised_delivery"/>
+                            </group>
+                            <group string="Advisor Notes">
+                                <field name="advisor_notes" widget="html" nolabel="1"/>
+                            </group>
+                        </div>
+
+                        <!-- RIGHT COLUMN -->
+                        <div class="col-5">
+                            <group string="Financial">
+                                <field name="estimated_cost" widget="monetary"/>
+                                <field name="actual_hours"/>
+                            </group>
+                            <group string="Status">
+                                <field name="approval_state"/>
+                                <field name="parts_state" readonly="1"/>
+                                <field name="inspection_done"/>
+                                <field name="date_completed"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- TABS -->
+                    <notebook>
+                        <!-- Job Lines -->
+                        <page string="Job Lines" name="job_lines">
+                            <field name="job_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id" optional="show"/>
+                                    <field name="name"/>
+                                    <field name="job_type"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal" readonly="1"/>
+                                    <field name="approved"/>
+                                    <field name="technician_id" optional="show"/>
+                                    <field name="estimated_hours" optional="show"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="estimated_cost" widget="monetary"
+                                       string="Total Estimated Cost"/>
+                            </group>
+                        </page>
+
+                        <!-- Inspection -->
+                        <page string="Inspection" name="inspection">
+                            <div class="mb-2">
+                                <button name="action_complete_inspection" type="object"
+                                        string="Mark Inspection Done"
+                                        invisible="inspection_done == True"
+                                        class="btn btn-sm btn-success"/>
+                            </div>
+                            <field name="inspection_ids">
+                                <list editable="bottom"
+                                      decoration-danger="result == 'critical'"
+                                      decoration-warning="result == 'attention'">
+                                    <field name="category"/>
+                                    <field name="name"/>
+                                    <field name="result" widget="badge"
+                                           decoration-success="result == 'ok'"
+                                           decoration-warning="result == 'attention'"
+                                           decoration-danger="result == 'critical'"/>
+                                    <field name="recommend_repair"/>
+                                    <field name="notes"/>
+                                    <field name="technician_id"/>
+                                    <field name="photo" widget="image" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Parts -->
+                        <page string="Parts" name="parts">
+                            <field name="parts_request_ids">
+                                <list editable="bottom"
+                                      decoration-danger="state == 'shortage'"
+                                      decoration-warning="state == 'partial'">
+                                    <field name="product_id"/>
+                                    <field name="part_number"/>
+                                    <field name="quantity_requested"/>
+                                    <field name="quantity_available" readonly="1"/>
+                                    <field name="uom_id" readonly="1"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'available'"
+                                           decoration-danger="state == 'shortage'"
+                                           decoration-warning="state == 'partial'"/>
+                                    <field name="alternative_part"/>
+                                    <field name="estimated_arrival"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Approval -->
+                        <page string="Approval" name="approval">
+                            <group>
+                                <field name="approval_state"/>
+                                <field name="approval_date" readonly="1"/>
+                                <field name="approval_notes"/>
+                            </group>
+                            <separator string="Job Lines"/>
+                            <field name="job_line_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="job_type"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal"/>
+                                    <field name="approved"/>
+                                </list>
+                            </field>
+                            <div class="mt-2">
+                                <button name="action_send_for_approval" type="object"
+                                        string="Send for Approval"
+                                        invisible="approval_state != 'pending'"
+                                        class="btn btn-warning"/>
+                                <button name="action_approve" type="object"
+                                        string="Approve All"
+                                        invisible="approval_state != 'sent'"
+                                        class="btn btn-success"/>
+                            </div>
+                        </page>
+
+                        <!-- Feedback -->
+                        <page string="Feedback" name="feedback">
+                            <field name="feedback_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="rating"/>
+                                    <field name="service_quality"/>
+                                    <field name="timeliness"/>
+                                    <field name="would_recommend"/>
+                                    <field name="comments"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Kanban View ── -->
+    <record id="view_af_service_order_kanban" model="ir.ui.view">
+        <field name="name">af.service.order.kanban</field>
+        <field name="model">af.service.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="vehicle_plate"/>
+                <field name="stage_id"/>
+                <field name="priority"/>
+                <field name="intelligence_score"/>
+                <field name="score_label"/>
+                <field name="delay_risk"/>
+                <field name="technician_id"/>
+                <field name="parts_state"/>
+                <field name="approval_state"/>
+                <field name="estimated_cost"/>
+                <field name="promised_delivery"/>
+                <field name="kanban_state"/>
+                <templates>
+                    <t t-name="card">
+                        <div style="position:relative; padding:10px;">
+                            <!-- Intelligence Score circle -->
+                            <div t-attf-class="af_kanban_score #{record.intelligence_score.raw_value >= 90 ? 'af_score_green' : record.intelligence_score.raw_value >= 60 ? 'af_score_amber' : 'af_score_red'}">
+                                <field name="intelligence_score"/>
+                            </div>
+
+                            <!-- Delay Risk Banner -->
+                            <div t-if="record.delay_risk.raw_value"
+                                 class="af_delay_banner" style="font-size:11px; padding:4px 8px; margin-bottom:6px;">
+                                ⚠ Delay Risk
+                            </div>
+
+                            <div>
+                                <field name="priority" widget="priority"/>
+                                <strong><field name="name"/></strong>
+                            </div>
+                            <div class="text-muted" style="font-size:12px;">
+                                <field name="vehicle_plate"/> — <field name="partner_id"/>
+                            </div>
+
+                            <div style="margin-top:6px; display:flex; gap:4px; flex-wrap:wrap;">
+                                <span t-attf-class="badge #{record.approval_state.raw_value == 'approved' ? 'text-bg-success' : record.approval_state.raw_value == 'rejected' ? 'text-bg-danger' : 'text-bg-warning'}"
+                                      style="font-size:10px;">
+                                    <field name="approval_state"/>
+                                </span>
+                                <span t-attf-class="badge #{record.parts_state.raw_value == 'ready' ? 'text-bg-success' : record.parts_state.raw_value == 'shortage' ? 'text-bg-danger' : 'text-bg-warning'}"
+                                      style="font-size:10px;">
+                                    <field name="parts_state"/>
+                                </span>
+                            </div>
+
+                            <div style="margin-top:6px; font-size:12px; display:flex; justify-content:space-between;">
+                                <span>
+                                    <t t-if="record.technician_id.raw_value">
+                                        <i class="fa fa-user"/> <field name="technician_id"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="badge text-bg-secondary">Unassigned</span>
+                                    </t>
+                                </span>
+                                <span><field name="estimated_cost" widget="monetary"/></span>
+                            </div>
+
+                            <div t-if="record.promised_delivery.raw_value"
+                                 style="font-size:11px; margin-top:4px;"
+                                 t-attf-class="#{record.delay_risk.raw_value ? 'text-danger' : 'text-muted'}">
+                                Due: <field name="promised_delivery" widget="datetime"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ── List View ── -->
+    <record id="view_af_service_order_list" model="ir.ui.view">
+        <field name="name">af.service.order.list</field>
+        <field name="model">af.service.order</field>
+        <field name="arch" type="xml">
+            <list string="Service Orders"
+                  decoration-danger="delay_risk == True"
+                  decoration-success="stage_id.is_done == True">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="vehicle_id"/>
+                <field name="stage_id"/>
+                <field name="priority" widget="priority"/>
+                <field name="technician_id"/>
+                <field name="approval_state" widget="badge"
+                       decoration-success="approval_state == 'approved'"
+                       decoration-warning="approval_state == 'sent'"
+                       decoration-danger="approval_state == 'rejected'"/>
+                <field name="parts_state" widget="badge"
+                       decoration-success="parts_state == 'ready'"
+                       decoration-danger="parts_state == 'shortage'"
+                       decoration-warning="parts_state == 'partial'"/>
+                <field name="intelligence_score"/>
+                <field name="promised_delivery"/>
+                <field name="estimated_cost" widget="monetary"/>
+                <field name="delay_risk" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Search View ── -->
+    <record id="view_af_service_order_search" model="ir.ui.view">
+        <field name="name">af.service.order.search</field>
+        <field name="model">af.service.order</field>
+        <field name="arch" type="xml">
+            <search string="Search Service Orders">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="vehicle_id"/>
+                <field name="technician_id"/>
+                <filter name="delay_risk" string="Delay Risk" domain="[('delay_risk', '=', True)]"/>
+                <filter name="pending_approval" string="Pending Approval"
+                        domain="[('approval_state', '=', 'sent')]"/>
+                <filter name="parts_shortage" string="Parts Shortage"
+                        domain="[('parts_state', '=', 'shortage')]"/>
+                <filter name="my_orders" string="My Orders"
+                        domain="[('technician_id.partner_id', '=', uid)]"/>
+                <separator/>
+                <filter name="not_done" string="In Progress"
+                        domain="[('stage_id.is_done', '=', False), ('stage_id.is_cancelled', '=', False)]"/>
+                <filter name="done" string="Completed"
+                        domain="[('stage_id.is_done', '=', True)]"/>
+                <group>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_technician" string="Technician"
+                            context="{'group_by': 'technician_id'}"/>
+                    <filter name="group_priority" string="Priority"
+                            context="{'group_by': 'priority'}"/>
+                    <filter name="group_approval" string="Approval Status"
+                            context="{'group_by': 'approval_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Stage Action ── -->
+    <record id="action_af_service_stage" model="ir.actions.act_window">
+        <field name="name">Service Stages</field>
+        <field name="res_model">af.service.stage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ── Service Order Actions ── -->
+    <record id="action_af_service_order" model="ir.actions.act_window">
+        <field name="name">All Service Orders</field>
+        <field name="res_model">af.service.order</field>
+        <field name="view_mode">list,form,kanban,activity</field>
+        <field name="search_view_id" ref="view_af_service_order_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first service order!</p>
+        </field>
+    </record>
+
+    <record id="action_af_service_order_kanban" model="ir.actions.act_window">
+        <field name="name">Service Kanban Board</field>
+        <field name="res_model">af.service.order</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_af_service_order_search"/>
+    </record>
+
+    <record id="action_af_service_order_delayed" model="ir.actions.act_window">
+        <field name="name">Delay Alerts</field>
+        <field name="res_model">af.service.order</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('delay_risk', '=', True)]</field>
+        <field name="search_view_id" ref="view_af_service_order_search"/>
+    </record>
+
+</odoo>

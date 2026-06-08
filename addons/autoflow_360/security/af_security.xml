@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_af_category" model="ir.module.category">
+        <field name="name">AutoFlow 360</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="group_af_user" model="res.groups">
+        <field name="name">Workshop User</field>
+    </record>
+
+    <record id="group_af_advisor" model="res.groups">
+        <field name="name">Service Advisor</field>
+        <field name="implied_ids" eval="[(4, ref('group_af_user'))]"/>
+    </record>
+
+    <record id="group_af_manager" model="res.groups">
+        <field name="name">Workshop Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_af_advisor'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="portal_service_list" name="My Service Orders - Portal Home"
+          inherit_id="portal.portal_my_home" priority="30">
+    <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+        <t t-if="service_order_count" t-call="portal.portal_docs_entry">
+            <t t-set="title">Service Orders</t>
+            <t t-set="url">/my/service-orders</t>
+            <t t-set="count" t-value="service_order_count"/>
+        </t>
+    </xpath>
+</template>
+
+<template id="portal_service_list_page" name="Service Orders List">
+    <t t-call="portal.portal_layout">
+        <t t-set="breadcrumbs_searchbar" t-value="True"/>
+        <t t-call="portal.portal_searchbar">
+            <t t-set="title">My Service Orders</t>
+        </t>
+        <t t-if="not service_orders">
+            <div class="alert alert-info">No service orders found.</div>
+        </t>
+        <t t-if="service_orders">
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead style="background:#0D3B6E; color:white;">
+                            <tr>
+                                <th>Reference</th>
+                                <th>Vehicle</th>
+                                <th>Status</th>
+                                <th>Score</th>
+                                <th>Promised</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="service_orders" t-as="order">
+                                <tr>
+                                    <td><strong t-esc="order.name"/></td>
+                                    <td t-esc="order.vehicle_id.name"/>
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            <t t-esc="order.stage_id.name"/>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge"
+                                              t-attf-style="background:#{order.score_color}; color:white;">
+                                            <t t-esc="order.intelligence_score"/> - <t t-esc="order.score_label"/>
+                                        </span>
+                                    </td>
+                                    <td t-esc="order.promised_delivery"/>
+                                    <td>
+                                        <a t-attf-href="/my/service-orders/#{order.id}"
+                                           class="btn btn-sm btn-primary">View</a>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </t>
+</template>
+</odoo>

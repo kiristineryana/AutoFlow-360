@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Dashboard Form View ── -->
+    <record id="view_af_dashboard_form" model="ir.ui.view">
+        <field name="name">af.dashboard.form</field>
+        <field name="model">af.service.order</field>
+        <field name="arch" type="xml">
+            <form string="AutoFlow 360 Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="o_hr_dashboard">
+                        <div class="row">
+                            <!-- Section 1: Workshop Today -->
+                            <div class="col-12 mb-3">
+                                <h3 style="border-bottom:2px solid #0D3B6E; padding-bottom:6px; color:#0D3B6E;">
+                                    Workshop Today
+                                </h3>
+                                <div class="row">
+                                    <div class="col-md-2 col-sm-4 mb-2">
+                                        <div class="af_kpi_card">
+                                            <div class="af_kpi_number text-primary">
+                                                <field name="id" invisible="1"/>
+                                                —
+                                            </div>
+                                            <div class="af_kpi_label">In Workshop</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-sm-4 mb-2">
+                                        <div class="af_kpi_card">
+                                            <div class="af_kpi_number text-info">—</div>
+                                            <div class="af_kpi_label">In Progress</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-sm-4 mb-2">
+                                        <div class="af_kpi_card">
+                                            <div class="af_kpi_number text-warning">—</div>
+                                            <div class="af_kpi_label">Awaiting Approval</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-sm-4 mb-2">
+                                        <div class="af_kpi_card">
+                                            <div class="af_kpi_number text-danger">—</div>
+                                            <div class="af_kpi_label">Parts Shortage</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-sm-4 mb-2">
+                                        <div class="af_kpi_card">
+                                            <div class="af_kpi_number text-success">—</div>
+                                            <div class="af_kpi_label">Completed Today</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-sm-4 mb-2">
+                                        <div class="af_kpi_card">
+                                            <div class="af_kpi_number text-danger">—</div>
+                                            <div class="af_kpi_label">Delayed Jobs</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Service Intelligence Summary -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h3 style="border-bottom:2px solid #0D3B6E; padding-bottom:6px; color:#0D3B6E;">
+                                    Service Intelligence Overview
+                                </h3>
+                                <div class="row">
+                                    <div class="col-md-4 mb-2">
+                                        <div class="af_kpi_card" style="border-left:4px solid #1A8C5B;">
+                                            <div class="af_kpi_number" style="color:#1A8C5B;">—</div>
+                                            <div class="af_kpi_label">On Track (Score ≥ 90)</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <div class="af_kpi_card" style="border-left:4px solid #D4830A;">
+                                            <div class="af_kpi_number" style="color:#D4830A;">—</div>
+                                            <div class="af_kpi_label">Needs Attention (60–89)</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <div class="af_kpi_card" style="border-left:4px solid #C0392B;">
+                                            <div class="af_kpi_number" style="color:#C0392B;">—</div>
+                                            <div class="af_kpi_label">High Delay Risk (&lt; 60)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Recent Service Orders -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h3 style="border-bottom:2px solid #0D3B6E; padding-bottom:6px; color:#0D3B6E;">
+                                    Recent Service Orders
+                                </h3>
+                                <p class="text-muted">
+                                    Use <a href="/odoo/autoflow-service" type="url">Service Orders</a>
+                                    to view full list and apply filters.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Dashboard Action ── -->
+    <record id="action_af_dashboard" model="ir.actions.act_window">
+        <field name="name">AutoFlow 360 Dashboard</field>
+        <field name="res_model">af.service.order</field>
+        <field name="view_mode">list,kanban</field>
+        <field name="view_id" ref="view_af_service_order_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_not_done': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No active service orders.</p>
+            <p>Create a service order to get started.</p>
+        </field>
+    </record>
+
+</odoo>

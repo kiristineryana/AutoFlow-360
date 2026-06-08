@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_af" model="ir.ui.view">
+        <field name="name">crm.lead.form.af</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Smart button for linked service order -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object"
+                        name="action_view_service_order" icon="fa-wrench"
+                        invisible="service_order_count == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="service_order_count"/></span>
+                        <span class="o_stat_text">Service Order</span>
+                    </div>
+                </button>
+            </xpath>
+            <!-- Vehicle section -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <separator string="Vehicle Information"/>
+                <group>
+                    <group>
+                        <field name="vehicle_id" domain="[('partner_id','=',partner_id)]"/>
+                        <field name="vehicle_plate"/>
+                        <field name="vehicle_make"/>
+                        <field name="vehicle_model_name"/>
+                        <field name="mileage"/>
+                    </group>
+                </group>
+                <field name="complaint_text" widget="text"
+                       placeholder="Describe the customer's complaint..."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Header button to convert to service order -->
+    <record id="crm_lead_view_form_button_af" model="ir.ui.view">
+        <field name="name">crm.lead.form.button.af</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_convert_to_service_order" type="object"
+                        string="Create Service Order" class="btn-primary"
+                        invisible="service_order_count != 0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

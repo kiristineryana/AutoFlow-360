@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_af" model="ir.ui.view">
+        <field name="name">res.partner.form.af</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object"
+                        name="action_view_vehicles" icon="fa-car"
+                        invisible="vehicle_count == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="vehicle_count"/></span>
+                        <span class="o_stat_text">Vehicles</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" type="object"
+                        name="action_view_service_orders" icon="fa-wrench"
+                        invisible="service_count == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="service_count"/></span>
+                        <span class="o_stat_text">Service Orders</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

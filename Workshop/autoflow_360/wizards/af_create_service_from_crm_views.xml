@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_af_create_service_crm_form" model="ir.ui.view">
+        <field name="name">af.create.service.from.crm.form</field>
+        <field name="model">af.create.service.from.crm</field>
+        <field name="arch" type="xml">
+            <form string="Create Service Order from CRM">
+                <sheet>
+                    <group>
+                        <group string="CRM Lead">
+                            <field name="crm_lead_id"/>
+                        </group>
+                        <group string="Service Details">
+                            <field name="priority"/>
+                            <field name="promised_delivery"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Customer &amp; Vehicle">
+                            <field name="partner_id"/>
+                            <field name="vehicle_id"/>
+                        </group>
+                    </group>
+                    <group string="Complaint">
+                        <field name="complaint" nolabel="1" widget="text"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_create" type="object"
+                            string="Create Service Order" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

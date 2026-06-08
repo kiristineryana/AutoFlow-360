@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root Menu -->
+    <menuitem id="menu_af_root"
+              name="AutoFlow 360"
+              sequence="50"
+              web_icon="autoflow_360,static/description/icon.png"/>
+
+    <!-- Dashboard -->
+    <menuitem id="menu_af_dashboard"
+              name="Dashboard"
+              parent="menu_af_root"
+              action="action_af_dashboard"
+              sequence="1"/>
+
+    <!-- Service Orders -->
+    <menuitem id="menu_af_service"
+              name="Service Orders"
+              parent="menu_af_root"
+              sequence="2"/>
+
+    <menuitem id="menu_af_service_kanban"
+              name="Kanban Board"
+              parent="menu_af_service"
+              action="action_af_service_order_kanban"
+              sequence="1"/>
+
+    <menuitem id="menu_af_service_list"
+              name="All Orders"
+              parent="menu_af_service"
+              action="action_af_service_order"
+              sequence="2"/>
+
+    <menuitem id="menu_af_service_delay"
+              name="Delay Alerts"
+              parent="menu_af_service"
+              action="action_af_service_order_delayed"
+              sequence="3"/>
+
+    <!-- Vehicles -->
+    <menuitem id="menu_af_vehicles"
+              name="Vehicles"
+              parent="menu_af_root"
+              sequence="3"/>
+
+    <menuitem id="menu_af_vehicle_list"
+              name="Vehicle Health Cards"
+              parent="menu_af_vehicles"
+              action="action_af_vehicle"
+              sequence="1"/>
+
+    <!-- Workshop -->
+    <menuitem id="menu_af_workshop"
+              name="Workshop"
+              parent="menu_af_root"
+              sequence="4"/>
+
+    <menuitem id="menu_af_technicians"
+              name="Technicians"
+              parent="menu_af_workshop"
+              action="action_af_technician"
+              sequence="1"/>
+
+    <menuitem id="menu_af_parts"
+              name="Parts Requests"
+              parent="menu_af_workshop"
+              action="action_af_parts_request"
+              sequence="2"/>
+
+    <menuitem id="menu_af_inspection"
+              name="Inspections"
+              parent="menu_af_workshop"
+              action="action_af_inspection"
+              sequence="3"/>
+
+    <!-- Customer -->
+    <menuitem id="menu_af_customer"
+              name="Customer"
+              parent="menu_af_root"
+              sequence="5"/>
+
+    <menuitem id="menu_af_feedback"
+              name="Feedback"
+              parent="menu_af_customer"
+              action="action_af_feedback"
+              sequence="1"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_af_config"
+              name="Configuration"
+              parent="menu_af_root"
+              sequence="99"
+              groups="autoflow_360.group_af_manager"/>
+
+    <menuitem id="menu_af_stages"
+              name="Service Stages"
+              parent="menu_af_config"
+              action="action_af_service_stage"
+              sequence="1"/>
+
+    <menuitem id="menu_af_skills"
+              name="Technician Skills"
+              parent="menu_af_config"
+              action="action_af_technician_skill"
+              sequence="2"/>
+
+</odoo>

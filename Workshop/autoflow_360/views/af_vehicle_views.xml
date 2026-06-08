@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Form View ── -->
+    <record id="view_af_vehicle_form" model="ir.ui.view">
+        <field name="name">af.vehicle.form</field>
+        <field name="model">af.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Health Card">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="active,inactive,sold"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_service_orders" type="object"
+                                class="oe_stat_button" icon="fa-wrench">
+                            <field name="service_count" widget="statinfo" string="Services"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-shield"
+                                type="object" name="action_view_service_orders">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="is_under_warranty" widget="boolean"/>
+                                </span>
+                                <span class="o_stat_text">Warranty</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title" style="display:flex; gap:16px; align-items:flex-start;">
+                        <field name="image" widget="image" class="oe_avatar"
+                               style="width:120px; height:90px; object-fit:cover; border-radius:8px;"/>
+                        <div style="flex:1;">
+                            <h1>
+                                <field name="license_plate" placeholder="License Plate"/>
+                            </h1>
+                            <h3>
+                                <field name="make" placeholder="Make"/> —
+                                <field name="model" placeholder="Model"/>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="oe_button_area" style="margin-bottom:12px;">
+                        <button name="action_new_service_order" type="object"
+                                string="New Service Order" class="btn btn-primary"/>
+                        <button name="action_view_service_orders" type="object"
+                                string="View All Orders" class="btn btn-secondary"/>
+                    </div>
+                    <group>
+                        <group string="Vehicle Details">
+                            <field name="license_plate"/>
+                            <field name="make"/>
+                            <field name="model"/>
+                            <field name="year"/>
+                            <field name="color"/>
+                            <field name="fuel_type"/>
+                            <field name="vin"/>
+                            <field name="mileage"/>
+                        </group>
+                        <group string="Owner">
+                            <field name="partner_id"/>
+                            <field name="partner_phone"/>
+                            <field name="partner_email"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Service Dates">
+                            <field name="last_service_date" readonly="1"/>
+                            <field name="next_service_date"/>
+                        </group>
+                        <group string="Warranty">
+                            <field name="warranty_expiry"/>
+                            <field name="is_under_warranty" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Service History" name="service_history">
+                            <field name="service_order_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="stage_id"/>
+                                    <field name="date_received"/>
+                                    <field name="technician_id"/>
+                                    <field name="estimated_cost" widget="monetary"/>
+                                    <field name="priority" widget="priority"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" widget="html"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── List View ── -->
+    <record id="view_af_vehicle_list" model="ir.ui.view">
+        <field name="name">af.vehicle.list</field>
+        <field name="model">af.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Vehicles" decoration-muted="state == 'sold'" decoration-warning="state == 'inactive'">
+                <field name="license_plate"/>
+                <field name="make"/>
+                <field name="model"/>
+                <field name="year"/>
+                <field name="partner_id"/>
+                <field name="last_service_date"/>
+                <field name="next_service_date"/>
+                <field name="service_count"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'inactive'"
+                       decoration-danger="state == 'sold'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Kanban View ── -->
+    <record id="view_af_vehicle_kanban" model="ir.ui.view">
+        <field name="name">af.vehicle.kanban</field>
+        <field name="model">af.vehicle</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="license_plate"/>
+                <field name="make"/>
+                <field name="model"/>
+                <field name="partner_id"/>
+                <field name="service_count"/>
+                <field name="is_under_warranty"/>
+                <field name="state"/>
+                <field name="image"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click" style="position:relative; padding:12px;">
+                            <div style="position:absolute; top:8px; right:8px;">
+                                <span t-if="record.state.raw_value == 'active'"
+                                      class="badge text-bg-success">Active</span>
+                                <span t-if="record.state.raw_value == 'inactive'"
+                                      class="badge text-bg-warning">Inactive</span>
+                                <span t-if="record.state.raw_value == 'sold'"
+                                      class="badge text-bg-secondary">Sold</span>
+                            </div>
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <field name="image" widget="image"
+                                       style="width:60px; height:45px; object-fit:cover; border-radius:4px;"/>
+                                <div>
+                                    <strong style="font-size:16px;">
+                                        <field name="license_plate"/>
+                                    </strong>
+                                    <div class="text-muted">
+                                        <field name="make"/> <field name="model"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr style="margin: 8px 0;"/>
+                            <div>Owner: <field name="partner_id"/></div>
+                            <div style="display:flex; gap:8px; margin-top:6px;">
+                                <span class="badge text-bg-info">
+                                    <field name="service_count"/> Services
+                                </span>
+                                <span t-if="record.is_under_warranty.raw_value"
+                                      class="badge text-bg-success">Under Warranty</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ── Search View ── -->
+    <record id="view_af_vehicle_search" model="ir.ui.view">
+        <field name="name">af.vehicle.search</field>
+        <field name="model">af.vehicle</field>
+        <field name="arch" type="xml">
+            <search string="Search Vehicles">
+                <field name="license_plate"/>
+                <field name="partner_id"/>
+                <field name="make"/>
+                <field name="model"/>
+                <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="inactive" string="Inactive" domain="[('state', '=', 'inactive')]"/>
+                <filter name="warranty_expired" string="Warranty Expired"
+                        domain="[('warranty_expiry', '&lt;', context_today().strftime('%Y-%m-%d')), ('warranty_expiry', '!=', False)]"/>
+                <filter name="due_service" string="Due for Service"
+                        domain="[('next_service_date', '&lt;=', context_today().strftime('%Y-%m-%d')), ('next_service_date', '!=', False)]"/>
+                <group>
+                    <filter name="group_make" string="Make" context="{'group_by': 'make'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_fuel" string="Fuel Type" context="{'group_by': 'fuel_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Action ── -->
+    <record id="action_af_vehicle" model="ir.actions.act_window">
+        <field name="name">Vehicle Health Cards</field>
+        <field name="res_model">af.vehicle</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_af_vehicle_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first vehicle!
+            </p>
+            <p>Track vehicle health, service history, and warranty status.</p>
+        </field>
+    </record>
+
+</odoo>

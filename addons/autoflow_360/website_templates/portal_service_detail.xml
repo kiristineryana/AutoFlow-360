@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="portal_service_detail" name="Service Order Detail">
+    <t t-call="portal.portal_layout">
+
+        <!-- Intelligence Score Banner -->
+        <div class="p-3 mb-3 rounded"
+             t-attf-style="border-left: 6px solid #{order.score_color}; background: #f8f9fa;">
+            <div class="d-flex align-items-center gap-3">
+                <div t-attf-style="background:#{order.score_color}; color:white;
+                                   width:60px; height:60px; border-radius:50%;
+                                   display:flex; align-items:center; justify-content:center;
+                                   font-size:20px; font-weight:bold;">
+                    <t t-esc="order.intelligence_score"/>
+                </div>
+                <div>
+                    <h5 class="mb-0" t-attf-style="color:#{order.score_color};">
+                        <t t-esc="order.score_label"/>
+                    </h5>
+                    <small class="text-muted">Service Intelligence Score</small>
+                </div>
+                <t t-if="order.delay_risk">
+                    <div class="alert alert-danger mb-0 py-1 px-3 ms-auto">
+                        Delay Risk Detected
+                    </div>
+                </t>
+            </div>
+        </div>
+
+        <!-- Order Info -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header fw-bold" style="background:#0D3B6E; color:white;">
+                Service Order <t t-esc="order.name"/>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Vehicle:</strong> <t t-esc="order.vehicle_id.name"/></p>
+                        <p><strong>Stage:</strong>
+                            <span class="badge bg-primary"><t t-esc="order.stage_id.name"/></span></p>
+                        <p><strong>Technician:</strong>
+                            <t t-esc="order.technician_id.name or 'Not yet assigned'"/></p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Received:</strong> <t t-esc="order.date_received"/></p>
+                        <p><strong>Promised Delivery:</strong> <t t-esc="order.promised_delivery"/></p>
+                        <p><strong>Approval Status:</strong> <t t-esc="order.approval_state"/></p>
+                    </div>
+                </div>
+                <hr/>
+                <p><strong>Your Complaint:</strong></p>
+                <p t-esc="order.complaint"/>
+            </div>
+        </div>
+
+        <!-- Job Lines Approval -->
+        <t t-if="order.approval_state in ('pending','sent')">
+            <div class="card shadow-sm mb-4 border-warning">
+                <div class="card-header fw-bold bg-warning text-dark">
+                    Approve Service Jobs
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Select the jobs you approve.</p>
+                    <form t-attf-action="/my/service-orders/#{order.id}/approve" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Approve</th>
+                                    <th>Description</th>
+                                    <th>Type</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="order.job_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="job_line_ids"
+                                                   t-att-value="line.id"
+                                                   t-att-checked="line.approved and 'checked' or None"/>
+                                        </td>
+                                        <td t-esc="line.name"/>
+                                        <td t-esc="line.job_type"/>
+                                        <td t-esc="line.quantity"/>
+                                        <td t-esc="line.price_unit"/>
+                                        <td><strong t-esc="line.price_subtotal"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="5" class="text-end fw-bold">Total Estimate:</td>
+                                    <td><strong t-esc="order.estimated_cost"/></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <button type="submit" class="btn btn-success">Approve Selected</button>
+                    </form>
+                    <form t-attf-action="/my/service-orders/#{order.id}/reject"
+                          method="post" class="mt-2">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-outline-danger">Reject All</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+
+        <t t-if="order.approval_state == 'approved'">
+            <div class="alert alert-success">
+                You have approved this service estimate. Our team will proceed.
+            </div>
+        </t>
+        <t t-if="order.approval_state == 'rejected'">
+            <div class="alert alert-danger">
+                You rejected this estimate. Please contact us if you change your mind.
+            </div>
+        </t>
+
+        <div class="text-center mt-3">
+            <a href="/my/service-orders" class="btn btn-outline-secondary">Back to My Orders</a>
+        </div>
+    </t>
+</template>
+</odoo>

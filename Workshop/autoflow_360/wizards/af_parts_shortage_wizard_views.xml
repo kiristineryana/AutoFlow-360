@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_af_parts_shortage_wizard_form" model="ir.ui.view">
+        <field name="name">af.parts.shortage.wizard.form</field>
+        <field name="model">af.parts.shortage.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Handle Parts Shortage">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Parts Shortage Detected</strong> — Select an action to resolve.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="service_order_id" readonly="1"/>
+                            <field name="action_type"/>
+                        </group>
+                    </group>
+                    <separator string="Shortage Parts"/>
+                    <field name="shortage_line_ids">
+                        <list>
+                            <field name="product_id"/>
+                            <field name="quantity_requested"/>
+                            <field name="quantity_available"/>
+                            <field name="state" widget="badge"
+                                   decoration-danger="state == 'shortage'"
+                                   decoration-warning="state == 'partial'"/>
+                            <field name="alternative_part"/>
+                        </list>
+                    </field>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" widget="text"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object"
+                            string="Confirm Action" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
